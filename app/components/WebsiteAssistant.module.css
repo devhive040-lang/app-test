@@ -1,0 +1,522 @@
+.assistantWidget {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* NOVA Core - Floating Button */
+.fab {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.fab:hover {
+  transform: scale(1.1);
+}
+
+/* NOVA Core Visual */
+.novaCore {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7000FF 0%, #00F2FE 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 0 30px rgba(112, 0, 255, 0.6),
+    0 0 60px rgba(0, 242, 254, 0.3),
+    inset 0 0 20px rgba(255, 255, 255, 0.2);
+  animation: corePulse 2s ease-in-out infinite;
+}
+
+.coreRing {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 242, 254, 0.5);
+  animation: ringRotate 3s linear infinite;
+}
+
+.coreRing:first-child {
+  width: 70px;
+  height: 70px;
+  animation-duration: 4s;
+}
+
+.coreRing:last-child {
+  width: 80px;
+  height: 80px;
+  animation-direction: reverse;
+  animation-duration: 5s;
+  border-color: rgba(112, 0, 255, 0.3);
+}
+
+.coreCenter {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 15px #fff, 0 0 30px rgba(0, 242, 254, 0.8);
+}
+
+@keyframes corePulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 30px rgba(112, 0, 255, 0.6),
+      0 0 60px rgba(0, 242, 254, 0.3),
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    box-shadow: 
+      0 0 40px rgba(112, 0, 255, 0.8),
+      0 0 80px rgba(0, 242, 254, 0.5),
+      inset 0 0 30px rgba(255, 255, 255, 0.3);
+  }
+}
+
+@keyframes ringRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.closeIndicator {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 24px;
+  height: 24px;
+  background: #ff4757;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(255, 71, 87, 0.5);
+}
+
+/* Chat Container */
+.chatContainer {
+  width: 380px;
+  max-width: 90vw;
+  height: 520px;
+  max-height: 80vh;
+  background: linear-gradient(180deg, #0a0a14 0%, #12121f 100%);
+  border-radius: 24px;
+  border: 1px solid rgba(112, 0, 255, 0.3);
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(112, 0, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header */
+.header {
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(112, 0, 255, 0.15) 0%, rgba(0, 242, 254, 0.1) 100%);
+  border-bottom: 1px solid rgba(112, 0, 255, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* NOVA Avatar in Header */
+.novaAvatar {
+  width: 44px;
+  height: 44px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarCore {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7000FF 0%, #00F2FE 100%);
+  box-shadow: 0 0 15px rgba(112, 0, 255, 0.6);
+  animation: avatarPulse 2s ease-in-out infinite;
+}
+
+.avatarRing {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: rgba(0, 242, 254, 0.6);
+  animation: ringRotate 2s linear infinite;
+}
+
+@keyframes avatarPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.header h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.version {
+  color: #00F2FE;
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #00F2FE;
+  font-weight: 500;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00F2FE;
+  box-shadow: 0 0 10px #00F2FE;
+  animation: statusBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes statusBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.closeButton {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  color: #888;
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.closeButton:hover {
+  background: rgba(255, 71, 87, 0.2);
+  color: #ff4757;
+}
+
+/* Messages */
+.messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(112, 0, 255, 0.3) transparent;
+}
+
+.messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.messages::-webkit-scrollbar-thumb {
+  background: rgba(112, 0, 255, 0.3);
+  border-radius: 3px;
+}
+
+.message {
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 85%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  animation: messageIn 0.3s ease;
+}
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.messageUser {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #7000FF 0%, #8B5CF6 100%);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 4px 15px rgba(112, 0, 255, 0.3);
+}
+
+.messageAssistant {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e0e0e0;
+  border-bottom-left-radius: 4px;
+  border: 1px solid rgba(112, 0, 255, 0.15);
+}
+
+.messageSystem {
+  align-self: center;
+  background: rgba(0, 242, 254, 0.1);
+  color: #00F2FE;
+  font-size: 0.8rem;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 242, 254, 0.2);
+}
+
+/* Typing Indicator - Fixed */
+.typingIndicator {
+  display: flex;
+  gap: 5px;
+  padding: 4px 0;
+}
+
+.typingDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00F2FE;
+  animation: typingBounce 1.4s ease-in-out infinite;
+}
+
+.typingDot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.typingDot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typingDot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  30% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+/* Quick Actions */
+.quickActions {
+  padding: 14px 20px;
+  background: rgba(0, 0, 0, 0.25);
+  border-top: 1px solid rgba(112, 0, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.actionsLabel {
+  color: #666;
+  font-size: 0.7rem;
+  margin-right: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(112, 0, 255, 0.2);
+  border-radius: 16px;
+  color: #aaa;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.actionButton:hover {
+  background: rgba(112, 0, 255, 0.15);
+  border-color: rgba(112, 0, 255, 0.5);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Input Form */
+.inputForm {
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid rgba(112, 0, 255, 0.1);
+}
+
+.input {
+  flex: 1;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(112, 0, 255, 0.25);
+  border-radius: 24px;
+  color: #fff;
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.input:focus {
+  border-color: rgba(112, 0, 255, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 15px rgba(112, 0, 255, 0.15);
+}
+
+.input::placeholder {
+  color: #555;
+}
+
+.sendButton {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7000FF 0%, #00F2FE 100%);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.sendButton:hover:not(:disabled) {
+  transform: scale(1.08);
+  box-shadow: 0 5px 25px rgba(112, 0, 255, 0.5);
+}
+
+.sendButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sendButton svg {
+  margin-left: 2px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .assistantWidget {
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .fab {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .novaCore {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .coreRing:first-child {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .coreRing:last-child {
+    width: 64px;
+    height: 64px;
+  }
+  
+  .coreCenter {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .chatContainer {
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+  
+  .messages {
+    padding: 15px;
+  }
+  
+  .quickActions {
+    padding: 10px 15px;
+  }
+  
+  .actionButton {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+  }
+  
+  .inputForm {
+    padding: 12px;
+  }
+  
+  .input {
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+  
+  .sendButton {
+    width: 40px;
+    height: 40px;
+  }
+}

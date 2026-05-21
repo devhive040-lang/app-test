@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky Runner 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-item" id="score-display">
+        <span class="label">SCORE</span>
+        <span class="value">0</span>
+      </div>
+      <div class="hud-item" id="distance-display">
+        <span class="label">DISTANCE</span>
+        <span class="value">0m</span>
+      </div>
+      <div class="hud-item" id="coins-display">
+        <span class="coin-icon">🪙</span>
+        <span class="value">0</span>
+      </div>
+      <div class="hud-item" id="timer-display">
+        <span class="label">TIME</span>
+        <span class="value">0:00</span>
+      </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen">
+      <div class="title-container">
+        <h1 class="game-title">SKY RUNNER</h1>
+        <h2 class="game-subtitle">3D PLATFORMER</h2>
+      </div>
+      
+      <!-- Level Selection -->
+      <div class="level-selection">
+        <p>Select Difficulty:</p>
+        <div class="level-buttons">
+          <button class="level-btn easy" data-level="easy">EASY</button>
+          <button class="level-btn medium active" data-level="medium">MEDIUM</button>
+          <button class="level-btn hard" data-level="hard">HARD</button>
+        </div>
+      </div>
+      
+      <div class="instructions">
+        <p>🎮 <strong>Controls:</strong></p>
+        <p>A / ← - Move Left</p>
+        <p>D / → - Move Right</p>
+        <p>W / ↑ / Space - Jump</p>
+        <p>R - Restart</p>
+        <p>M - Mute Audio</p>
+      </div>
+      
+      <!-- Mobile Controls -->
+      <div class="mobile-controls">
+        <p>📱 Mobile Controls:</p>
+        <div class="mobile-btns">
+          <button id="btn-left">←</button>
+          <button id="btn-jump">↑</button>
+          <button id="btn-right">→</button>
+        </div>
+      </div>
+      
+      <div class="start-prompt">
+        <p class="blink">PRESS SPACE TO START</p>
+      </div>
+      <div class="high-score">
+        <p>🏆 HIGH SCORE: <span id="high-score-value">0</span></p>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="screen hidden">
+      <div class="title-container">
+        <h1 class="game-title game-over">GAME OVER</h1>
+      </div>
+      <div class="final-score">
+        <p>FINAL SCORE: <span id="final-score-value">0</span></p>
+        <p>DISTANCE: <span id="final-distance-value">0</span>m</p>
+        <p>COINS: <span id="final-coins-value">0</span></p>
+      </div>
+      <div class="new-high-score hidden" id="new-high-score">
+        <p>🎉 NEW HIGH SCORE! 🎉</p>
+      </div>
+      <div class="high-score">
+        <p>🏆 HIGH SCORE: <span id="gameover-high-score">0</span></p>
+      </div>
+      <div class="restart-buttons">
+        <button id="restart-btn" class="game-btn">RESTART GAME</button>
+        <p class="blink">OR PRESS R TO RESTART</p>
+      </div>
+    </div>
+
+    <!-- Pause Screen -->
+    <div id="pause-screen" class="screen hidden">
+      <div class="title-container">
+        <h1 class="game-title">PAUSED</h1>
+      </div>
+      <div class="pause-instructions">
+        <button id="pause-restart-btn" class="game-btn">RESTART GAME</button>
+        <p>Press ESC to Resume</p>
+        <p>Or Press R to Restart</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Touch Controls -->
+  <div id="touch-controls" class="touch-controls">
+    <div class="touch-left">
+      <button class="touch-btn" id="touch-left">←</button>
+      <button class="touch-btn" id="touch-right">→</button>
+    </div>
+    <button class="touch-btn touch-jump" id="touch-jump">↑</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

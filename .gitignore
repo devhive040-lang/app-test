@@ -1,0 +1,7 @@
+.next/
+out/
+node_modules/
+tsconfig.tsbuildinfo
+.nova/
+.nova-state.json
+*.log
